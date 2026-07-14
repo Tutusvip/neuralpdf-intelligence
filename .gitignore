@@ -1,0 +1,82 @@
+# Secrets
+.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.venv
+venv/
+ENV/
+
+# Logs & Temporary Files
+*.log
+*.txt
+!README.md
+!requirements.txt
+!LICENSE
+
+# Node.js
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Docker
+.docker/
+# Exclude data volumes if they were mapped locally
+*_data/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific clutter
+backend_full_log.txt
+backend_logs.txt
+backend_logs_utf8.txt
+err2.txt
+error_output.txt
+error_output_clean.txt
+logs.txt
+logs_backend.txt
+logs_backend_utf8.txt
+logs_out.txt
+logs_out_utf8.txt
+ps_backend.txt
+ps_backend_utf8.txt
+ps_out.txt
+ps_out_utf8.txt
+test_persist.pdf
+test_results.log
+
+# Mac OS metadata
+__MACOSX/
+
+# Generated reports from local tooling (graphify), not project source
+graphify-out/

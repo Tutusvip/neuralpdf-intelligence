@@ -1,0 +1,93 @@
+1 Aplicação Web 2 projeto
+
+🚀 Requisitos do Projeto de Aplicação Web
+O projeto consiste em uma aplicação web com quatro partes principais, focadas no processamento, busca e análise de documentos PDF.
+
+1. 📂 Processamento e Armazenamento de PDF
+Esta etapa lida com o upload de um arquivo PDF contendo um formulário e sua distribuição em diferentes sistemas de armazenamento.
+
+Upload e Validação:
+
+A aplicação deve permitir o upload de um arquivo PDF.
+
+Validação por Hash: Antes de armazenar, o sistema deve verificar por hash se o PDF já foi carregado anteriormente.
+
+Armazenamento de Dados:
+
+MongoDB: Armazenar o PDF em si (o formulário) no MongoDB.
+
+Elasticsearch: Extrair o texto do PDF e indexá-lo no Elasticsearch.
+
+2. 🔍 Sistema de Busca e Visualização
+Esta parte é um sistema de busca recursiva, similar a um Google interno, para os PDFs processados.
+
+Funcionalidade de Busca:
+
+Permitir busca recursiva de texto (palavra-chave, nome, etc.) dentro do Elasticsearch.
+
+Exibir os Top 10 resultados relacionados à consulta.
+
+Apresentação dos Resultados:
+
+Mostrar a capa do PDF (imagem).
+
+Exibir metadados (ex: tamanho, número de páginas, nome do PDF).
+
+Exibir as informações de texto relevantes relacionadas à busca.
+
+Recurso Adicional:
+
+Incluir um botão para download do PDF.
+
+3. 🎯 Extração de Dados Estruturados
+Esta etapa foca em extrair informações de formulários específicos (exemplificados como formulários de inscrição de bolsistas) e estruturá-las.
+
+Extração com LLM:
+
+Utilizar um Large Language Model (LLM) para extrair campos específicos (ex: nome, CPF, informações pessoais) do texto do PDF.
+
+Estruturação dos Dados:
+
+Transformar os dados extraídos em dados estruturados (tipo tabela).
+
+Armazenar esses dados (ex: nome do arquivo e dados da pessoa).
+
+Processamento e Visualização:
+
+O processamento de extração deve ocorrer assim que o PDF é enviado (na primeira etapa).
+
+A aplicação deve mostrar essa extração na interface.
+
+Recurso Adicional:
+
+Incluir um botão para exportar os dados extraídos em formato CSV.
+
+4. 💬 Chatbot com LLM e SQL
+Esta é a interface de conversação e consulta avançada que interage com os dados processados e estruturados.
+
+Core do Chatbot:
+
+Um chatbot (agente) com LLM deve ser implementado.
+
+A LLM deve rodar localmente.
+
+Contextualização (RAG):
+
+O chatbot deve usar o RAG (Retrieval-Augmented Generation) com os dados textuais processados. Isso permite que ele converse sobre o conteúdo do PDF, mesmo que não seja um formulário (ex: um livro).
+
+Consultas Quantitativas (Tool - Query SQL):
+
+O agente deve possuir uma ferramenta (Tool) que permite a execução de Query SQL nos dados estruturados salvos (os da extração da Etapa 3).
+
+Esta ferramenta deve ser usada para responder a perguntas quantitativas/estatísticas, como:
+
+Contagem de bolsistas.
+
+Distribuição por gênero.
+
+Média e desvio padrão de idade.
+
+Bolista mais velho/mais novo.
+
+📦 Entrega
+Todo o projeto deve ser transformado em containers (Docker) para entrega e avaliação. A avaliação incluirá o desempenho e as funcionalidades implementadas.

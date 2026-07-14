@@ -1,0 +1,267 @@
+@import url('https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.9.0/swagger-ui.css');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+/* GLOBAL RESET & OVERRIDES */
+body,
+html {
+    margin: 0;
+    padding: 0;
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    height: auto;
+    min-height: 100vh;
+}
+
+/* Force standard font */
+body,
+.swagger-ui,
+.swagger-ui * {
+    font-family: 'Space Grotesk', sans-serif !important;
+}
+
+/* 
+   LAYOUT: Matches Frontend
+   Max Width: 1100px
+   Margins: 5rem top, Auto sides (Centered), 3rem bottom
+*/
+.swagger-ui {
+    width: 90% !important;
+    max-width: 1100px !important;
+    margin: 5rem auto 3rem auto !important;
+    padding: 0 !important;
+    /* Ensure text is readable on dark bg */
+    color: #ffffff !important;
+}
+
+/* Hide top bar */
+.swagger-ui .topbar {
+    display: none !important;
+}
+
+/* Info Section (Title) */
+.swagger-ui .info {
+    margin-bottom: 3rem !important;
+}
+
+.swagger-ui .info .title {
+    font-size: 2.5rem !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+}
+
+.swagger-ui .info .title small {
+    background: #1e293b !important;
+    font-size: 14px !important;
+    border-radius: 6px !important;
+    padding: 4px 8px !important;
+    vertical-align: middle !important;
+}
+
+/* Links in info */
+.swagger-ui .info a {
+    color: #3b82f6 !important;
+    transition: color 0.2s;
+}
+
+.swagger-ui .info a:hover {
+    color: #60a5fa !important;
+}
+
+/* Schemes / Servers */
+.swagger-ui .scheme-container {
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin-bottom: 2rem !important;
+}
+
+/* Operation Cards */
+.swagger-ui .opblock {
+    background: #0a0a0a !important;
+    border: 1px solid #262626 !important;
+    border-radius: 12px !important;
+    margin-bottom: 24px !important;
+    box-shadow: none !important;
+}
+
+.swagger-ui .opblock:hover {
+    border-color: #404040 !important;
+}
+
+/* Methods (GET/POST) */
+.swagger-ui .opblock .opblock-summary-method {
+    border-radius: 6px !important;
+    font-weight: 700 !important;
+    min-width: 80px !important;
+    text-align: center !important;
+    color: #fff !important;
+    /* Ensure text is white */
+}
+
+.swagger-ui .opblock-post .opblock-summary-method {
+    background: #10b981 !important;
+}
+
+.swagger-ui .opblock-get .opblock-summary-method {
+    background: #3b82f6 !important;
+}
+
+.swagger-ui .opblock-put .opblock-summary-method {
+    background: #f59e0b !important;
+}
+
+.swagger-ui .opblock-delete .opblock-summary-method {
+    background: #ef4444 !important;
+}
+
+/* Path & Text */
+.swagger-ui .opblock .opblock-summary-path {
+    color: #e5e5e5 !important;
+    font-weight: 500 !important;
+}
+
+.swagger-ui .opblock .opblock-summary-description {
+    color: #a3a3a3 !important;
+}
+
+/* Expanded Section */
+.swagger-ui .opblock-body {
+    background: #0a0a0a !important;
+    border-top: 1px solid #262626 !important;
+}
+
+/* Section Headers */
+.swagger-ui .opblock-section-header {
+    background: #171717 !important;
+    border-radius: 8px !important;
+    padding: 8px 16px !important;
+}
+
+.swagger-ui .opblock-section-header h4 {
+    color: #ffffff !important;
+    margin: 0 !important;
+}
+
+/* Tables / Parameters */
+.swagger-ui table thead tr td,
+.swagger-ui table thead tr th {
+    color: #a3a3a3 !important;
+    border-bottom: 1px solid #262626 !important;
+}
+
+.swagger-ui .parameters-col_description {
+    color: #e5e5e5 !important;
+}
+
+.swagger-ui .parameter__name {
+    color: #ffffff !important;
+}
+
+.swagger-ui .parameter__type {
+    color: #a3a3a3 !important;
+}
+
+/* Inputs & Forms */
+.swagger-ui input,
+.swagger-ui textarea,
+.swagger-ui select {
+    background-color: #000000 !important;
+    border: 1px solid #262626 !important;
+    color: #ffffff !important;
+    border-radius: 8px !important;
+    padding: 8px 12px !important;
+}
+
+.swagger-ui input:focus {
+    border-color: #3b82f6 !important;
+    outline: none !important;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4) !important;
+}
+
+/* Execute Button */
+.swagger-ui .btn.execute {
+    background-color: #3b82f6 !important;
+    color: white !important;
+    width: 100% !important;
+    border: none !important;
+    border-radius: 8px !important;
+    height: 48px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 6px rgba(59, 130, 246, 0.2) !important;
+    margin-top: 1rem !important;
+}
+
+/* Response Section */
+.swagger-ui .responses-inner {
+    padding: 20px !important;
+}
+
+.swagger-ui .responses-inner h4,
+.swagger-ui .responses-inner h5 {
+    color: #e5e5e5 !important;
+}
+
+.swagger-ui .response-col_status {
+    color: #a3a3a3 !important;
+}
+
+.swagger-ui .response-col_links {
+    color: #a3a3a3 !important;
+}
+
+/* Models */
+.swagger-ui section.models {
+    background: #0a0a0a !important;
+    border: 1px solid #262626 !important;
+    border-radius: 12px !important;
+    margin-top: 40px !important;
+    padding: 16px !important;
+}
+
+.swagger-ui section.models h4 {
+    color: #ffffff !important;
+}
+
+.swagger-ui .model-box {
+    color: #a3a3a3 !important;
+}
+
+.swagger-ui .model {
+    color: #e5e5e5 !important;
+}
+
+.swagger-ui .prop-type {
+    color: #3b82f6 !important;
+}
+
+/* Expand Icons */
+.swagger-ui svg {
+    fill: #a3a3a3 !important;
+}
+
+.swagger-ui .expand-operation svg {
+    fill: #a3a3a3 !important;
+}
+
+/* FIX: Prevent vertical text rendering */
+.swagger-ui .opblock .opblock-summary-method {
+    white-space: nowrap !important;
+    word-break: normal !important;
+    padding: 6px 15px !important;
+    /* Ensure enough padding */
+}
+
+.swagger-ui .opblock .opblock-summary-path {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 70% !important;
+    /* Allow some truncation if really long */
+}
+
+.swagger-ui .opblock-summary {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    /* Add space between method and path */
+}
