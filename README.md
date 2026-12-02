@@ -50,6 +50,15 @@ A premium, enterprise-grade PDF analysis and intelligence platform. This project
     -   Backend API: `http://localhost:8000`
     -   Monitoring: `http://localhost:3000/monitor`
 
+### Production build (frontend)
+
+`docker-compose.yml` runs the Vite dev server for local development. To build/run a production frontend image instead (Nginx serving static files, proxying `/api` to the backend):
+
+```bash
+docker build -f frontend/Dockerfile.prod -t neuralpdf-frontend:prod ./frontend
+docker run -p 80:80 -e BACKEND_HOST=backend --network <compose-network> neuralpdf-frontend:prod
+```
+
 ## 📊 Monitoring & Agent System
 
 The project features a dedicated **Observability Agent** that monitors six critical metrics and five database systems in real-time. The AI Chatbot is integrated with this monitor, allowing users to ask about system performance directly in natural language.

@@ -34,6 +34,16 @@ class Settings(BaseSettings):
     EMAIL_FROM: str = "NeuralPDF <no-reply@neuralpdf.local>"
     FRONTEND_URL: str = "http://localhost:3000"
 
+    # CORS - comma-separated list of allowed origins. Defaults cover the Vite
+    # dev server (3000/5173) plus FRONTEND_URL itself.
+    ALLOWED_ORIGINS: str = "http://localhost:3000,http://localhost:5173"
+
+    @property
+    def cors_origins(self) -> list[str]:
+        origins = {o.strip() for o in self.ALLOWED_ORIGINS.split(",") if o.strip()}
+        origins.add(self.FRONTEND_URL)
+        return list(origins)
+
     # LLM & Observability settings
     OPENAI_API_KEY: Optional[str] = None
     LANGCHAIN_API_KEY: Optional[str] = None

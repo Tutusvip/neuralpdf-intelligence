@@ -1,18 +1,34 @@
 from fastapi import Depends, FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, Response
 from fastapi.openapi.docs import get_swagger_ui_html
+from slowapi.errors import RateLimitExceeded
+from slowapi import _rate_limit_exceeded_handler
 from app.api.endpoints import upload, search, chat, images, translator, auth, notes
 from app.api.v1.routes import v1_router
+from app.core.config import settings
 from app.core.security import get_current_user
 from app.core.logging_config import setup_logging
 from app.core.telemetry import setup_telemetry
 from app.core.middleware import TelemetryMiddleware
+from app.core.rate_limit import limiter
 from prometheus_client import generate_latest, CONTENT_TYPE_LATEST
 
 setup_logging()
 
 app = FastAPI(title="Aplicação Web 2 - PDF Processor", docs_url=None)
+
+app.state.limiter = limiter
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.cors_origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 app.mount("/static", StaticFiles(directory="app/static"), name="static")
 

@@ -1,0 +1,18 @@
+# Production image: builds the Vite app once, then serves the static
+# output with Nginx instead of running the `vite dev` dev-server (which is
+# what Dockerfile/docker-compose.yml still use for local development).
+FROM node:18-alpine AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+
+FROM nginx:1.27-alpine
+COPY --from=build /app/dist /usr/share/nginx/html
+# nginx's entrypoint runs envsubst over templates/ into conf.d/ at startup,
+# substituting BACKEND_HOST - override it if the backend service has a
+# different name/host in your deploy setup (default matches docker-compose.yml).
+COPY nginx.conf /etc/nginx/templates/default.conf.template
+ENV BACKEND_HOST=backend
+EXPOSE 80

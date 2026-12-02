@@ -33,6 +33,7 @@ pypandoc
 pyjwt
 bcrypt
 email-validator
+slowapi
 
 # Testing
 pytest

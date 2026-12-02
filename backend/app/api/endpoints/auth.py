@@ -1,6 +1,6 @@
 import hashlib
 import logging
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.security import OAuth2PasswordRequestForm
 from pydantic import BaseModel, EmailStr
 from app.db.mongodb import mongo_client
@@ -8,6 +8,7 @@ from app.core.security import (
     hash_password, verify_password, create_access_token, get_current_user,
     create_action_token, decode_action_token,
 )
+from app.core.rate_limit import limiter
 from app.services import email_service
 
 logger = logging.getLogger(__name__)
@@ -42,7 +43,8 @@ class ResetPasswordRequest(BaseModel):
 
 
 @router.post("/auth/register")
-async def register(req: RegisterRequest):
+@limiter.limit("5/minute")
+async def register(request: Request, req: RegisterRequest):
     username = req.username.strip()
     email = req.email.lower().strip()
     if len(username) < 3 or len(req.password) < 6:
@@ -70,7 +72,8 @@ async def register(req: RegisterRequest):
 
 
 @router.post("/auth/login")
-async def login(form: OAuth2PasswordRequestForm = Depends()):
+@limiter.limit("10/minute")
+async def login(request: Request, form: OAuth2PasswordRequestForm = Depends()):
     user = _users.find_one({"username": form.username})
     if not user or not verify_password(form.password, user["password_hash"]):
         raise HTTPException(status_code=401, detail="Usuário ou senha incorretos")
@@ -100,7 +103,8 @@ async def verify_email(token: str):
 
 
 @router.post("/auth/resend-verification")
-async def resend_verification(current_user: str = Depends(get_current_user)):
+@limiter.limit("5/minute")
+async def resend_verification(request: Request, current_user: str = Depends(get_current_user)):
     user = _users.find_one({"username": current_user})
     if not user:
         raise HTTPException(status_code=404, detail="Usuário não encontrado")
@@ -113,7 +117,8 @@ async def resend_verification(current_user: str = Depends(get_current_user)):
 
 
 @router.post("/auth/forgot-password")
-async def forgot_password(req: ForgotPasswordRequest):
+@limiter.limit("5/minute")
+async def forgot_password(request: Request, req: ForgotPasswordRequest):
     generic_response = {"message": "Se esse e-mail estiver cadastrado, enviamos um link de redefinição."}
 
     user = _users.find_one({"email": req.email.lower().strip()})
@@ -129,7 +134,8 @@ async def forgot_password(req: ForgotPasswordRequest):
 
 
 @router.post("/auth/reset-password")
-async def reset_password(req: ResetPasswordRequest):
+@limiter.limit("5/minute")
+async def reset_password(request: Request, req: ResetPasswordRequest):
     payload = decode_action_token(req.token, "reset_password")
     if len(req.new_password) < 6:
         raise HTTPException(status_code=400, detail="Senha precisa de 6+ caracteres")
