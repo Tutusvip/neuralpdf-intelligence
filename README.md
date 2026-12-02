@@ -18,6 +18,10 @@ O LLM roda **localmente** (Ollama), então os documentos não saem da máquina.
 
 **EN:** A PDF intelligence platform. Upload documents, then run full-text and semantic search, chat with them through a RAG assistant, translate them, and extract structured data from images, all while monitoring the pipeline health. The LLM runs locally through Ollama, so documents never leave the machine.
 
+### [▶ Abrir a demonstração online](https://tutusvip.github.io/neuralpdf-intelligence/)
+
+A demonstração roda só no navegador, com 3 documentos fictícios de exemplo e respostas pré-definidas, para mostrar a interface sem precisar de servidor. A versão completa (RAG real, LLM local e os 5 bancos) roda com Docker Compose; veja [Como rodar](#como-rodar).
+
 ![Painel de observabilidade](docs/screenshots/dashboard.png)
 
 ## Funcionalidades

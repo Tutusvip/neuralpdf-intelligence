@@ -1,3 +1,5 @@
+import { DEMO, demoFetch } from './demo';
+
 const TOKEN_KEY = 'neuralpdf_token';
 const USER_KEY = 'neuralpdf_user';
 
@@ -21,6 +23,7 @@ export function clearSession() {
 
 /** Wrapper around fetch() that attaches the JWT and reacts to an expired session. */
 export async function apiFetch(path, options = {}) {
+    if (DEMO) return demoFetch(path, options);
     const token = getToken();
     const headers = { ...(options.headers || {}) };
     if (token) headers['Authorization'] = `Bearer ${token}`;
@@ -35,6 +38,9 @@ export async function apiFetch(path, options = {}) {
     return res;
 }
 
+// Na demonstração, a pessoa entra direto como visitante.
+if (DEMO && !getToken()) setSession('demo', 'visitante');
+
 /** Appends the current token as a query param, for <img>/<a> that can't send headers. */
 export function withToken(url) {
     const token = getToken();
@@ -43,6 +49,7 @@ export function withToken(url) {
 }
 
 export async function login(username, password) {
+    if (DEMO) { setSession('demo', username || 'visitante'); return { access_token: 'demo', username: username || 'visitante' }; }
     const form = new URLSearchParams();
     form.set('username', username);
     form.set('password', password);
@@ -58,6 +65,7 @@ export async function login(username, password) {
 }
 
 export async function register(username, email, password) {
+    if (DEMO) { setSession('demo', username || 'visitante'); return { access_token: 'demo', username: username || 'visitante' }; }
     const res = await fetch('/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
