@@ -1,68 +1,103 @@
-# NeuralPDF Intelligence 🧠✨
+# NeuralPDF Intelligence
 
-A premium, enterprise-grade PDF analysis and intelligence platform. This project combines advanced RAG (Retrieval-Augmented Generation), Multi-database Orchestration, and a modern "Glassmorphism" UI to provide a state-of-the-art document processing experience.
+![Python](https://img.shields.io/badge/python-3.11+-blue)
+![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688)
+![React](https://img.shields.io/badge/React-Vite-61DAFB)
+![RAG](https://img.shields.io/badge/RAG-hybrid%20search-8A2BE2)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-![Dashboard Preview](docs/screenshots/dashboard.png)
+**PT-BR:** O NeuralPDF é uma plataforma de inteligência sobre documentos PDF. Você envia os PDFs, e a plataforma:
+- busca por texto e por significado (semântica);
+- responde perguntas num **chat com IA (RAG)** que cita os próprios documentos;
+- traduz documentos;
+- extrai dados estruturados de imagens;
+- monitora a saúde de todo o pipeline num painel de observabilidade.
 
-## 🚀 Key Features
+O LLM roda **localmente** (Ollama), então os documentos não saem da máquina.
 
--   **Intelligent Chat IA**: A RAG-powered assistant that knows your documents and the current system state (Concierge Agent).
--   **Premium Monitoring Dashboard**: A custom-built observability layer with a stunning Glassmorphism 2.0 design.
--   **Multi-Database Orchestration**:
-    -   **MongoDB**: Persistent metadata and usage statistics.
-    -   **Elasticsearch**: High-speed full-text search.
-    -   **Qdrant**: Vector search for semantic similarity.
-    -   **Neo4j**: Graph-based relationship mapping between documents.
-    -   **Redis**: High-performance caching.
--   **Document Services**: PDF translation, structured data extraction from images, and OCR confidence monitoring.
--   **Real-time Observability**: Live health checks for all services and system-wide latency tracking.
+**EN:** A PDF intelligence platform. Upload documents, then run full-text and semantic search, chat with them through a RAG assistant, translate them, and extract structured data from images, all while monitoring the pipeline health. The LLM runs locally through Ollama, so documents never leave the machine.
 
-## 🏗️ Architecture & Technology Stack
+![Painel de observabilidade](docs/screenshots/dashboard.png)
 
--   **Backend**: Python (FastAPI)
--   **Frontend**: React (Vite) + Vanilla CSS (Glassmorphism)
--   **LLM Integration**: Ollama (Local Llama3) / OpenAI support
--   **Orchestration**: Docker Compose
--   **Icons**: Lucide-React
--   **Charts**: Recharts
+## Funcionalidades
 
-## 🛠️ Getting Started
+- **Ingestão de PDFs:** extração de texto, divisão em trechos (chunking) e indexação em paralelo em vários bancos.
+- **Busca híbrida:**
+  - **Elasticsearch** para texto completo;
+  - **Qdrant** para busca vetorial com embeddings `all-MiniLM-L6-v2`;
+  - **reranking** com cross-encoder (`ms-marco-MiniLM-L-6-v2`) para ordenar os resultados mais relevantes.
+- **Chat com IA (RAG) e agente roteador:** um LLM decide qual ferramenta usar em cada pergunta: busca nos documentos, estado do sistema ou extração. As respostas trazem o contexto recuperado.
+- **Grafo de documentos:** **Neo4j** mapeia as relações entre os documentos.
+- **Tradução** de documentos e **extração visual** de dados estruturados de imagens, com saída validada por schema (`instructor` + Pydantic).
+- **Observabilidade:** painel em tempo real com a saúde de MongoDB, Elasticsearch, Qdrant, Neo4j e Redis, mais a latência do pipeline e os erros. Métricas no Prometheus.
+- **Segurança:**
+  - autenticação JWT com verificação de e-mail;
+  - limite de tentativas nos endpoints de login e cadastro;
+  - CORS configurável;
+  - cada usuário só vê os próprios documentos.
 
-### Prerequisites
--   Docker and Docker Compose
--   Ollama (running locally on the host)
+## Arquitetura
 
-### Running the Project
+```
+React (Vite) ──► FastAPI ──┬─► Ingestão (loader → chunker) ──┬─► Qdrant (vetores)
+                           │                                 ├─► Elasticsearch (texto)
+                           │                                 ├─► Neo4j (grafo)
+                           │                                 └─► MongoDB (metadados)
+                           ├─► Agente roteador ─► Ollama (LLM local, API compatível com OpenAI)
+                           ├─► Reranker (cross-encoder)
+                           ├─► Redis (cache)
+                           └─► Monitoramento ─► Prometheus
+```
 
-1.  **Clone the repository**:
-    ```bash
-    git clone https://github.com/YOUR_USERNAME/NeuralPDF-Intelligence.git
-    cd NeuralPDF-Intelligence
-    ```
+## Stack
 
-2.  **Start the services**:
-    ```bash
-    docker-compose up --build -d
-    ```
+**Backend:** Python, FastAPI, Pydantic, instructor, sentence-transformers, SQLAlchemy, slowapi, pytest
+**IA:** Ollama (Llama 3 / Qwen), embeddings e reranking locais
+**Dados:** Qdrant, Elasticsearch, Neo4j, MongoDB, Redis
+**Frontend:** React, Vite, Recharts, Lucide
+**Infra:** Docker Compose, Nginx (build de produção), Prometheus
 
-3.  **Access the application**:
-    -   Frontend: `http://localhost:3000`
-    -   Backend API: `http://localhost:8000`
-    -   Monitoring: `http://localhost:3000/monitor`
+## Como rodar
 
-### Production build (frontend)
+Requisitos: Docker e Docker Compose, e o [Ollama](https://ollama.com) rodando na máquina com um modelo baixado (por exemplo, `ollama pull llama3`).
 
-`docker-compose.yml` runs the Vite dev server for local development. To build/run a production frontend image instead (Nginx serving static files, proxying `/api` to the backend):
+```bash
+git clone https://github.com/Tutusvip/neuralpdf-intelligence.git
+cd neuralpdf-intelligence
+cp .env.example .env          # ajuste as variáveis se precisar
+docker compose up --build -d
+```
+
+- Frontend: http://localhost:3000
+- API (docs Swagger): http://localhost:8000/docs
+- Monitor: http://localhost:3000/monitor
+
+### Build de produção do frontend
 
 ```bash
 docker build -f frontend/Dockerfile.prod -t neuralpdf-frontend:prod ./frontend
-docker run -p 80:80 -e BACKEND_HOST=backend --network <compose-network> neuralpdf-frontend:prod
+docker run -p 80:80 -e BACKEND_HOST=backend --network <rede-do-compose> neuralpdf-frontend:prod
 ```
 
-## 📊 Monitoring & Agent System
+### Testes
 
-The project features a dedicated **Observability Agent** that monitors six critical metrics and five database systems in real-time. The AI Chatbot is integrated with this monitor, allowing users to ask about system performance directly in natural language.
+```bash
+cd backend
+pip install -r requirements.txt
+pytest tests
+```
 
----
+## Próximos passos
 
-*Desenvolvido por [Seu Nome/GitHub]*
+- **Editor de páginas de PDF:** excluir, reordenar, girar e extrair páginas, e exportar para Word. A especificação e o plano já estão em [`docs/superpowers`](docs/superpowers).
+- Testes automatizados no GitHub Actions.
+- Avaliação da qualidade do RAG (precisão da recuperação e das respostas).
+
+## Autor
+
+**Thales Sousa**, Engenheiro de Dados: [LinkedIn](https://www.linkedin.com/in/thales-sousa-249062234/) · [GitHub](https://github.com/Tutusvip)
+
+## Licença
+
+[MIT](LICENSE)
